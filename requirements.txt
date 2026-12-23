@@ -1,0 +1,6 @@
+streamlit>=1.56
+requests
+pandas
+folium
+streamlit-folium
+google-genai
