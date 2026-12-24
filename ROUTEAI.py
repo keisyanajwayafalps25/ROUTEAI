@@ -377,11 +377,12 @@ elif page == "Planner":
                (st.info, "- ETA tercepat.\n- Cocok untuk pesanan prioritas."),
                (st.warning, "- Menyeimbangkan jarak dan distribusi beban.\n- Cocok untuk operasional harian.")]
         summary = []
-        tabs = st.tabs(["🔵 Shortest Distance", "🟢 Fastest Delivery", "🟠 Balanced Route"])
+        tabs = st.tabs(["🔵 Shortest Distance", "🟢 Fastest Delivery", "🟠 Balanced Route"], on_change="rerun", key="route_tabs")
         for tab, (n, color), (box, text) in zip(tabs, COLORS.items(), why):
             with tab:
                 r = S.results[n]
-                gmap(r["order"], r["geometry"], color)
+                if tab.open:
+                    gmap(r["order"], r["geometry"], color)
                 cols = st.columns(4)
                 cols[0].metric("Distance", f"{r['distance']:.2f} km")
                 cols[1].metric("ETA", f"{r['eta']:.0f} min")
